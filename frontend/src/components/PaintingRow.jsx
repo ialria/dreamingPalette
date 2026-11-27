@@ -8,26 +8,69 @@ import img2 from "../assets/girl-on-lily-leaf.jpeg";
 import img3 from "../assets/girl.jpeg";
 import img4 from "../assets/swing.jpeg";
 import img5 from "../assets/village.jpeg";
+import img6 from "../assets/peacock.jpeg";
 
 const artworks = [
-  { id: 1, image: img1, title: "The Quiet Bloom" },
-  { id: 2, image: img2, title: "Golden Hour" },
-  { id: 3, image: img3, title: "A Moment in Blue" },
-  { id: 4, image: img4, title: "Soft Memories" },
-  { id: 5, image: img5, title: "Beyond the Garden" },
+  {
+    id: 1,
+    image: img1,
+    title: "The Quiet Bloom",
+    description: "A delicate celebration of flowers, colour and quiet moments.",
+    price: "Rs. 8,500",
+    badge: "Best Seller",
+  },
+  {
+    id: 2,
+    image: img2,
+    title: "Golden Hour",
+    description: "A dreamy scene inspired by the warmth of golden light.",
+    price: "Rs. 9,000",
+    badge: "New Arrival",
+  },
+  {
+    id: 3,
+    image: img3,
+    title: "A Moment in Blue",
+    description: "An expressive artwork capturing everyday beauty.",
+    price: "Rs. 7,500",
+    badge: "",
+  },
+  {
+    id: 4,
+    image: img4,
+    title: "Soft Memories",
+    description: "A gentle reminder of the moments we hold close.",
+    price: "Rs. 8,000",
+    badge: "Popular",
+  },
+  {
+    id: 5,
+    image: img5,
+    title: "Beyond the Garden",
+    description: "A peaceful escape into colour and imagination.",
+    price: "Rs. 9,500",
+    badge: "",
+  },
+    {
+    id: 6,
+    image: img6,
+    title: "Beyond the Garden",
+    description: "A peaceful escape into colour and imagination.",
+    price: "Rs. 9,500",
+    badge: "",
+  }
 ];
 
-function PaintingRow() {
+function PaintingRow({ onAddToCart }) {
   const galleryRef = useRef(null);
   const animationFrameRef = useRef(null);
   const pausedRef = useRef(false);
   const resumeTimerRef = useRef(null);
 
-  // Automatically move the gallery
+  // Automatically scroll the gallery
   useEffect(() => {
     let previousTime = 0;
-
-    const speed = 35; // pixels per second
+    const speed = 35;
 
     const animate = (currentTime) => {
       const gallery = galleryRef.current;
@@ -38,10 +81,10 @@ function PaintingRow() {
 
           gallery.scrollLeft += (speed * elapsed) / 1000;
 
-          // Restart at the beginning of the duplicate group
+          // Loop back when the first group has passed
           const loopPoint = gallery.scrollWidth / 2;
 
-          if (gallery.scrollLeft >= loopPoint) {
+          if (loopPoint > 0 && gallery.scrollLeft >= loopPoint) {
             gallery.scrollLeft -= loopPoint;
           }
         }
@@ -59,18 +102,18 @@ function PaintingRow() {
     };
   }, []);
 
-  // Pause automatic movement temporarily
+  // Pause automatic scrolling
   const pauseGallery = () => {
     pausedRef.current = true;
     clearTimeout(resumeTimerRef.current);
   };
 
-  // Resume automatic movement
+  // Resume automatic scrolling
   const resumeGallery = () => {
     pausedRef.current = false;
   };
 
-  // Move in either direction using the controls
+  // Move the gallery with the arrow controls
   const moveGallery = (direction) => {
     const gallery = galleryRef.current;
 
@@ -83,97 +126,91 @@ function PaintingRow() {
       behavior: "smooth",
     });
 
-    // Let the smooth movement finish before automatic movement resumes
     resumeTimerRef.current = setTimeout(() => {
       resumeGallery();
     }, 650);
   };
 
-  const scrollLeft = () => moveGallery(-1);
-  const scrollRight = () => moveGallery(1);
-
-  // Pause while the user interacts with the gallery
-  const handlePointerDown = () => {
-    pauseGallery();
-  };
-
-  const handlePointerUp = () => {
-    resumeGallery();
-  };
-
-  // Pause briefly when the user scrolls with a mouse or trackpad
+  // Pause while the user manually scrolls
   const handleWheel = () => {
     pauseGallery();
-
-    clearTimeout(resumeTimerRef.current);
 
     resumeTimerRef.current = setTimeout(() => {
       resumeGallery();
     }, 1000);
   };
 
- 
-return (
-  <div className="painting-gallery">
+  return (
+    <div className="painting-gallery">
 
-    {/* Scrollable paintings */}
-    <div
-      className="art-row"
-      ref={galleryRef}
-      onMouseEnter={pauseGallery}
-      onMouseLeave={resumeGallery}
-      onPointerDown={handlePointerDown}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
-      onWheel={handleWheel}
-    >
-      <div className="art-track">
+      <div
+        className="art-row"
+        ref={galleryRef}
+        onMouseEnter={pauseGallery}
+        onMouseLeave={resumeGallery}
+        onPointerDown={pauseGallery}
+        onPointerUp={resumeGallery}
+        onPointerCancel={resumeGallery}
+        onWheel={handleWheel}
+      >
+        <div className="art-track">
 
-        {/* Original group */}
-        <div className="art-group">
-          {artworks.map((art) => (
-            <ArtCard
-              key={art.id}
-              image={art.image}
-              title={art.title}
-              className="text-brand"
-            />
-          ))}
+          {/* Original artwork group */}
+          <div className="art-group">
+            {artworks.map((art) => (
+              <ArtCard
+                key={art.id}
+                variant="painting"
+                image={art.image}
+                title={art.title}
+                description={art.description}
+                price={art.price}
+                badge={art.badge}
+                onAddToCart={onAddToCart}
+              />
+            ))}
+          </div>
+
+          {/* Duplicate group for continuous scrolling */}
+          <div
+            className="art-group"
+          
+          >
+            {artworks.map((art) => (
+              <ArtCard
+                key={`duplicate-${art.id}`}
+                variant="painting"
+                image={art.image}
+                title={art.title}
+                description={art.description}
+                price={art.price}
+                badge={art.badge}
+                 onAddToCart={onAddToCart}
+              />
+            ))}
+          </div>
+
         </div>
-
-        {/* Duplicate group */}
-        <div className="art-group" aria-hidden="true">
-          {artworks.map((art) => (
-            <ArtCard
-              key={`duplicate-${art.id}`}
-              image={art.image}
-              title={art.title}
-            />
-          ))}
-        </div>
-
       </div>
+
+      {/* Left arrow */}
+      <div className="gallery-control gallery-control-left">
+        <SliderControls
+          direction="left"
+          onClick={() => moveGallery(-1)}
+        />
+      </div>
+
+      {/* Right arrow */}
+      <div className="gallery-control gallery-control-right">
+        <SliderControls
+          direction="right"
+          onClick={() => moveGallery(1)}
+        />
+      </div>
+
     </div>
-
-    {/* Floating left control */}
-    <div className="gallery-control gallery-control-left">
-      <SliderControls
-        direction="left"
-        onClick={scrollLeft}
-      />
-    </div>
-
-    {/* Floating right control */}
-    <div className="gallery-control gallery-control-right">
-      <SliderControls
-        direction="right"
-        onClick={scrollRight}
-      />
-    </div>
-
-  </div>
-);
-
+  );
 }
 
 export default PaintingRow;

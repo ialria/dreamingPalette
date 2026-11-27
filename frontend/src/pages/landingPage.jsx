@@ -6,11 +6,14 @@ import img1 from "../assets/girl.jpeg"
 import img2 from "../assets/village.jpeg"
 import artistImage from "../assets/girl.jpeg"
 import PaletteCollage from "../components/PaletteCollage";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 
 function LandingPage() {
 
   const categories=[ { id: 1, image: img1, title: "The Quiet Bloom" },
     { id: 2, image: img2, title: "Golden Hour" },]
+    
   return (
  <main>
 
@@ -304,11 +307,7 @@ function LandingPage() {
     className="artist-image"
   />
 
-  {/* Floating label */}
-  <div className="artist-floating-label">
-    <span>✦</span>
-    <p>Made with imagination</p>
-  </div>
+
 
 </div>
 

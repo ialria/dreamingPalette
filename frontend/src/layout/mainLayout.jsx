@@ -5,9 +5,9 @@ function MainLayout() {
   return (
     <div className="min-h-screen bg-brand text-text-primary">
 
-      <Header />
+      <Header /> 
 
-      <main className="pt-20 md:pt-0">
+      <main className="pt-20 md:pt-0 ">
         <Outlet />
       </main>
 
