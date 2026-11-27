@@ -1,0 +1,36 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500">
+  <defs>
+    <mask id="palette">
+      <rect width="600" height="500" fill="black"/>
+
+      <!-- Outer palette silhouette -->
+      <path
+        fill="white"
+        d="M 300 25
+           C 440 5, 555 95, 570 220
+           C 590 345, 480 465, 340 480
+           C 205 500, 65 425, 35 310
+           C 5 195, 100 65, 220 35
+           C 250 27, 275 25, 300 25 Z"
+      />
+
+      <!-- Thumb hole -->
+      <ellipse
+        cx="455"
+        cy="165"
+        rx="43"
+        ry="58"
+        transform="rotate(-25 455 165)"
+        fill="black"
+      />
+    </mask>
+  </defs>
+
+  <rect
+    width="600"
+    height="500"
+    fill="white"
+    mask="url(#palette)"
+  />
+</svg>
