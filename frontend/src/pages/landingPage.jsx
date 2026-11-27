@@ -1,7 +1,5 @@
 
-import HeroPaintingAnimation from "../layout/components/HeroPaintingAnimation"
 import heroBackground from "../assets/background.png"
-import heroPainting from "../assets/hero-painting.png"
 import PaintingRow from "../components/PaintingRow"
 import ArtCard from "../components/ArtCard";
 import img1 from "../assets/girl.jpeg"

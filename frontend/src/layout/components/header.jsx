@@ -1,4 +1,4 @@
-import {Link, NavLink, Route, Routes,} from 'react-router-dom'
+import {Link} from 'react-router-dom'
 import { Menu,ShoppingCart} from '../../components/icons'
 import {useState} from "react"
 import SideBar from './sideBar'
