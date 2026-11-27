@@ -191,14 +191,11 @@
 
   overflow: hidden;
 
-  -webkit-mask-image: url("/palette-mask.svg");
-  mask-image: url("/palette-mask.svg");
+  /* Temporarily disable the SVG mask */
+  -webkit-mask-image: none;
+  mask-image: none;
 
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
+  background: white;
 }
 
 .palette-tile {
