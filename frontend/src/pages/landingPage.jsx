@@ -79,7 +79,7 @@ function LandingPage() {
 </section>
 
 
-<section className="featured-section bg-accent-highlight py-20 md:py-28">
+<section className="featured-section bg-button-text py-20 md:py-28">
 
   {/* Section introduction */}
   <div className="mx-auto max-w-7xl px-6 md:px-10 mb-12">
@@ -171,7 +171,7 @@ function LandingPage() {
 </section>
 
 
-<section className="featured-section bg-accent-highlight py-20 md:py-28">
+<section className="featured-section bg-button-text py-20 md:py-28">
 
   {/* Section introduction */}
   <div className="mx-auto max-w-7xl px-6 md:px-10 mb-12">
@@ -212,7 +212,7 @@ function LandingPage() {
 
 
 {/* about the artist */}
-<section className="bg-[#F5F0EB] overflow-hidden">
+<section className="bg-accent-highlight overflow-hidden">
 
       <div className="mx-auto grid max-w-7xl
                       grid-cols-1 items-center

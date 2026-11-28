@@ -8,7 +8,7 @@ import img2 from "../assets/girl-on-lily-leaf.jpeg";
 import img3 from "../assets/girl.jpeg";
 import img4 from "../assets/swing.jpeg";
 import img5 from "../assets/village.jpeg";
-import img6 from "../assets/peacock.jpeg";
+import img6 from "../assets/peacock.png";
 
 const artworks = [
   {
@@ -17,7 +17,6 @@ const artworks = [
     title: "The Quiet Bloom",
     description: "A delicate celebration of flowers, colour and quiet moments.",
     price: "Rs. 8,500",
-    badge: "Best Seller",
   },
   {
     id: 2,
@@ -25,7 +24,6 @@ const artworks = [
     title: "Golden Hour",
     description: "A dreamy scene inspired by the warmth of golden light.",
     price: "Rs. 9,000",
-    badge: "New Arrival",
   },
   {
     id: 3,
@@ -33,7 +31,6 @@ const artworks = [
     title: "A Moment in Blue",
     description: "An expressive artwork capturing everyday beauty.",
     price: "Rs. 7,500",
-    badge: "",
   },
   {
     id: 4,
@@ -41,7 +38,6 @@ const artworks = [
     title: "Soft Memories",
     description: "A gentle reminder of the moments we hold close.",
     price: "Rs. 8,000",
-    badge: "Popular",
   },
   {
     id: 5,
@@ -49,7 +45,6 @@ const artworks = [
     title: "Beyond the Garden",
     description: "A peaceful escape into colour and imagination.",
     price: "Rs. 9,500",
-    badge: "",
   },
     {
     id: 6,
@@ -57,7 +52,6 @@ const artworks = [
     title: "Beyond the Garden",
     description: "A peaceful escape into colour and imagination.",
     price: "Rs. 9,500",
-    badge: "",
   }
 ];
 

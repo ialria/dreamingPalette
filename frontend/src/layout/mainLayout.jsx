@@ -11,7 +11,7 @@ function MainLayout() {
         <Outlet />
       </main>
 
-      <footer className="bottom-0 fixed">
+      <footer className="bg-background">
         <p>Footer section</p>
       </footer>
 

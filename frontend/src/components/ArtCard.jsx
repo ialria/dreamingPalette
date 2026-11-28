@@ -34,11 +34,7 @@ function ArtCard({
               {title}
             </h3>
 
-            {price && (
-              <span className="painting-card-price">
-                {price}
-              </span>
-            )}
+        
           </div>
 
           {description && (
@@ -46,6 +42,11 @@ function ArtCard({
               {description}
             </p>
           )}
+              {price && (
+              <span className="painting-card-price">
+                {price}
+              </span>
+            )}
 
           
           <button
