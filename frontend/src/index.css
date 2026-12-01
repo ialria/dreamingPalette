@@ -342,7 +342,7 @@
 
   scroll-behavior: auto;
   cursor: grab;
-  touch-action: pan-x;
+  touch-action: pan-x pan-y;
 }
 
 .art-row::-webkit-scrollbar {
@@ -393,7 +393,7 @@
   isolation: isolate;
 
   width: 100%;
-  aspect-ratio: 1 / 1.25;
+  aspect-ratio: 1 / 1.35;
 
   overflow: hidden;
   border-radius: 12px;
@@ -934,7 +934,9 @@
 }
 
 .footer-link {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   width: fit-content;
   margin-bottom: 13px;
   font-size: 13px;
@@ -974,7 +976,7 @@
   /* Product cards */
 
   .painting-card {
-    flex-basis: clamp(175px, 65vw, 240px);
+    flex-basis: clamp(300px, 65vw, 300px);
   }
 
   .painting-card-info {
@@ -1005,7 +1007,7 @@
   }
 
   .art-card-title {
-    font-size: 1rem;
+    font-size: 1.1rem;
   }
 
   /* Gallery controls */
@@ -1061,16 +1063,16 @@
   /* Product cards */
 
   .painting-card {
-    flex-basis: 175px;
+    flex-basis: 200px;
   }
 
   .painting-card-title {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 
   .painting-card-price {
     padding: 4px 7px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .painting-card-info {
@@ -1078,12 +1080,12 @@
   }
 
   .painting-card-description {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .painting-card-button {
     padding: 9px 10px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   /* Gallery */

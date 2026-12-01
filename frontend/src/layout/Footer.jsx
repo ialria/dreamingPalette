@@ -1,7 +1,7 @@
 
-import { CircleLetterC } from "../components/icons";
+import { CircleLetterC, Mail } from "../components/icons";
 import { Link } from "react-router-dom";
-
+import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 function Footer() {
   return (
     <footer className="bg-background footer-section px-6 sm:px-10 lg:px-16 pt-14 pb-5">
@@ -75,12 +75,19 @@ function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Instagram
+             <FaInstagram size={18}/> Instagram 
             </a>
 
             <a className="footer-link" href="mailto:your-email@example.com">
-              Email us
+               <Mail size={18}/>Email us
             </a>
+            <a className="footer-link"
+  href="https://wa.me/923001234567"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+ <FaWhatsapp size={18} /> WhatsApp
+</a>
           </div>
 
         </div>

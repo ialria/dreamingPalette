@@ -4,5 +4,6 @@ ShoppingBag,
 X,ChevronLeft, ChevronRight,
 CircleLetterC,
 ArrowRight, MessageCircle,
-ArrowUpRight
+ArrowUpRight,
+Mail
 } from "lucide-react";

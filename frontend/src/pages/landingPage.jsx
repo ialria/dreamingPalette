@@ -1,7 +1,6 @@
 
 import heroBackground from "../assets/background.png"
 import PaintingRow from "../components/PaintingRow"
-import ArtCard from "../components/ArtCard";
 import img1 from "../assets/girl.jpeg"
 import img2 from "../assets/village.jpeg"
 import artistImage from "../assets/girl.jpeg"
@@ -173,7 +172,7 @@ function LandingPage() {
                   {category.subtitle}
                 </p>
 
-                <h3 className="font-serif text-3xl text-white sm:text-4xl lg:text-5xl">
+                <h3 className="font-serif text-xl text-white sm:text-xl lg:text-3xl">
                   {category.title}
                 </h3>
               </div>
@@ -222,10 +221,7 @@ function LandingPage() {
 
   {/* Bottom note */}
   <div className="mx-auto max-w-7xl px-6 md:px-10 mt-10">
-    <p className="text-[10px] uppercase tracking-[0.25em]
-                  text-secondary-dark">
-      A little beauty, collected and kept.
-    </p>
+  
   </div>
 
 </section>

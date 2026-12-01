@@ -7,7 +7,9 @@ function SideBar({isMenuOpen, setIsMenuOpen}) {
 if(!isMenuOpen) return null;
 
   return (
-    <aside className="bg-button-text z-50 fixed top-0 left-0 h-full w-64 p-4 flex flex-col transition-transform duration-300 md:hidden text-primary">
+    <aside className={`fixed left-0 top-0 z-[70] flex h-dvh w-72 max-w-[85vw] flex-col bg-button-text p-4 text-primary shadow-2xl transition-transform duration-300 ease-in-out md:hidden ${
+        isMenuOpen ? "translate-x-0" : "-translate-x-full"
+      }`}>
         <div className="flex items-center gap-4">
                <button
             onClick={() => setIsMenuOpen(false)}
@@ -23,14 +25,12 @@ if(!isMenuOpen) return null;
         <div className="mt-6">
 
            <ul className="flex flex-col gap-1">
-      {navLinks.map((element, index) => (
+      {navLinks.map((element) => (
         <li key={element.id}>
           <NavLink to={element.path} end={element.path === "/"}  tabIndex={isMenuOpen ? 0 : -1} onClick={() => setIsMenuOpen(false)} className={({isActive})=>`p-2 block ${isActive ? "bg-text-secondary/50 rounded-lg" : ""}`}>
-            {({ isActive }) => (
-                  <>
+          
                     <span>{element.name}</span>
-                  </>
-                )}
+                
           </NavLink>
         </li>
       ))}
