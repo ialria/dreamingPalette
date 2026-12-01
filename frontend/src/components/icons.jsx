@@ -2,5 +2,7 @@ export{
 Menu,
 ShoppingBag,
 X,ChevronLeft, ChevronRight,
-CircleLetterC
+CircleLetterC,
+ArrowRight, MessageCircle,
+ArrowUpRight
 } from "lucide-react";

@@ -6,8 +6,8 @@ import img1 from "../assets/girl.jpeg"
 import img2 from "../assets/village.jpeg"
 import artistImage from "../assets/girl.jpeg"
 import PaletteCollage from "../components/PaletteCollage";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { ArrowRight,MessageCircle, ArrowUpRight } from "../components/icons";
+import { Link } from "react-router-dom";
 
 function LandingPage() {
 
@@ -134,7 +134,7 @@ function LandingPage() {
     <div className="mb-12 text-center md:mb-16">
 
       <p className="mb-3 text-xs font-semibold uppercase
-                    tracking-[0.3em] text-accent-highlight">
+                    tracking-[0.3em] text-accent">
         Explore our collections
       </p>
 
@@ -152,19 +152,39 @@ function LandingPage() {
     </div>
 
     {/* Category Cards */}
-    <div className="grid grid-cols-1 gap-12 md:px-12
-                    md:grid-cols-2 md:gap-8 lg:gap-12 ">
+    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-7 px-8 max-w-4xl mx-auto">
+        {categories.map((category) => (
+          <Link
+            key={category.title}
+            to={category.link}
+            className="category-card group"
+          >
+            <img
+              src={category.image}
+              alt={category.alt}
+              className="category-image"
+            />
 
-      {categories.map((category) => (
-        <ArtCard
-          key={category.id}
-          image={category.image}
-          title={category.title}
-       className="text-accent-highlight"
-        />
-      ))}
+            <div className="category-overlay" />
 
-    </div>
+            <div className="category-content">
+              <div>
+                <p className="mb-2 text-xs uppercase tracking-[0.2em] text-accent-highlight/80">
+                  {category.subtitle}
+                </p>
+
+                <h3 className="font-serif text-3xl text-white sm:text-4xl lg:text-5xl">
+                  {category.title}
+                </h3>
+              </div>
+
+              <span className="category-arrow">
+                <ArrowUpRight size={20} />
+              </span>
+            </div>
+          </Link>
+        ))}
+      </div>
 
   </div>
 
@@ -318,19 +338,63 @@ function LandingPage() {
 </div>
     </section>
 
-    <section className="cta-section bg-button-text overflow-hidden py-8">
-<div className="border bg-background border-button-text mx-8 my-8 cta-section-wrapper rounded-4xl px-6 py-6 text-center">
-  <h2 className="font-semibold text-4xl mt-4">
-  Bring home a painting that feel like yours.
-</h2>
-<p className="mt-4">
-  Every piece is an original. Once it finds a home, it's gone, so take your time and choose the one that stays with you.
-</p>
-<div className="flex gap-4 justify-center items-center my-4">
-  <button className="bg-accent py-2 px-3 rounded-4xl text-background text-sm font-semibold">Shop all paintings</button>
-  <button className="bg-primary-hover rounded-4xl px-3 py-2 text-sm">Ask about a piece</button>
-</div>
-</div>
+    <section className="bg-accent-highlight px-4 py-12 sm:px-8 sm:py-16 lg:px-16 lg:py-20">
+
+      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-primary/30 bg-background px-6 py-14 text-center shadow-xl sm:px-12 sm:py-16 lg:px-20 lg:py-20">
+
+        {/* Decorative details */}
+        <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full border border-decoration/20" />
+        <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border border-decoration/20" />
+        <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full border border-decoration/20" />
+
+        {/* Content */}
+        <div className="relative z-10 mx-auto max-w-3xl">
+
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
+            Find your forever piece
+          </p>
+
+          <h2 className="font-serif text-3xl font-medium leading-tight tracking-tight text-text-primary sm:text-4xl lg:text-6xl">
+            Bring home a painting
+            <span className="block italic text-primary-subtle">
+              that feels like yours.
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-text-secondary sm:text-base">
+            Every piece is an original, created with care and waiting for a
+            place to call home. Take your time, explore the collection, and
+            discover the one that speaks to you.
+          </p>
+
+          {/* Buttons */}
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+
+            <Link
+              to="/categories"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-background transition-all duration-300 hover:-translate-y-1 hover:bg-text-accent sm:w-auto"
+            >
+              Shop all paintings
+              <ArrowRight
+                size={16}
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </Link>
+
+            <Link
+              to="/contact"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary-subtle/50 bg-transparent px-7 py-3.5 text-sm font-medium text-text-primary transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-surface sm:w-auto"
+            >
+              <MessageCircle size={16} />
+              Ask about a piece
+            </Link>
+
+          </div>
+
+      
+
+        </div>
+      </div>
     </section>
 
 </main>
