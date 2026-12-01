@@ -48,7 +48,7 @@ function LandingPage() {
                      mb-5 text-accent-highlight
                      text-[clamp(4rem,9vw,8rem)]
                      font-bold uppercase tracking-widest">
-        Reverie.
+        Reverie<span className="text-accent">.</span>
       </h1>
 
       <p className="hero-content hero-description
@@ -260,7 +260,7 @@ function LandingPage() {
             the ordinary.
           </p>
 
-          <button className="mt-8 border 
+          <button className="mt-8 border font-semibold
                              px-7 py-3 text-xs uppercase
                              tracking-[0.2em]
                              transition-all duration-300
@@ -315,6 +315,21 @@ function LandingPage() {
         </div>
 
       </div>
+</div>
+    </section>
+
+    <section className="cta-section bg-button-text overflow-hidden py-8">
+<div className="border bg-background border-button-text mx-8 my-8 cta-section-wrapper rounded-4xl px-6 py-6 text-center">
+  <h2 className="font-semibold text-4xl mt-4">
+  Bring home a painting that feel like yours.
+</h2>
+<p className="mt-4">
+  Every piece is an original. Once it finds a home, it's gone, so take your time and choose the one that stays with you.
+</p>
+<div className="flex gap-4 justify-center items-center my-4">
+  <button className="bg-accent py-2 px-3 rounded-4xl text-background text-sm font-semibold">Shop all paintings</button>
+  <button className="bg-primary-hover rounded-4xl px-3 py-2 text-sm">Ask about a piece</button>
+</div>
 </div>
     </section>
 

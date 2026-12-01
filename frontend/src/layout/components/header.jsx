@@ -1,5 +1,5 @@
 import {Link} from 'react-router-dom'
-import { Menu,ShoppingCart} from '../../components/icons'
+import { Menu,ShoppingBag} from '../../components/icons'
 import {useState} from "react"
 import SideBar from './sideBar'
 import Overlay from "../components/overlay"
@@ -36,7 +36,7 @@ const [isMenuOpen, setIsMenuOpen]=useState(false)
       )}
      
  
-      <Link to="/cart" aria-label="Shopping cart"><ShoppingCart /></Link>
+      <Link to="/cart" aria-label="Shopping cart"><ShoppingBag /></Link>
    </div>
     
 

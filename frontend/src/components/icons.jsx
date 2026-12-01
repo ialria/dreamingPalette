@@ -1,5 +1,6 @@
 export{
 Menu,
-ShoppingCart,
-X,ChevronLeft, ChevronRight
+ShoppingBag,
+X,ChevronLeft, ChevronRight,
+CircleLetterC
 } from "lucide-react";

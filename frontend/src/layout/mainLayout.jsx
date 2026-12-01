@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import Header from "./components/header";
+import Footer from "./Footer";
 
 function MainLayout() {
   return (
@@ -10,10 +11,7 @@ function MainLayout() {
       <main className="pt-20 md:pt-0 ">
         <Outlet />
       </main>
-
-      <footer className="bg-background">
-        <p>Footer section</p>
-      </footer>
+<Footer />
 
     </div>
   );
