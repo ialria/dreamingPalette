@@ -1,111 +1,1258 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@import "tailwindcss";
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* =================================
+   GLOBAL
+================================= */
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
   box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* =================================
+   THEME
+================================= */
+
+@theme {
+  /* BRAND */
+  --color-brand: #1C0C10;
+  --color-brand-light: #3B1421;
+  --color-brand-dark: #100609;
+  --color-brand-hover: #813148;
+
+  /* PRIMARY */
+  --color-primary: #641E32;
+  --color-primary-hover: #813148;
+  --color-primary-light: #A65C70;
+  --color-primary-subtle: #C58A91;
+
+  /* SECONDARY */
+  --color-secondary: #80616E;
+  --color-secondary-light: #B77D86;
+  --color-secondary-dark: #49303C;
+
+  /* ACCENTS */
+  --color-accent: #E5AB3C;
+  --color-accent-warm: #A9684F;
+  --color-accent-cool: #77765A;
+  --color-accent-highlight: #E9D8CE;
+
+  /* BACKGROUNDS */
+  --color-background: #1C0C10;
+  --color-background-alt: #270F17;
+  --color-surface: #3B1421;
+  --color-surface-hover: #49202E;
+  --color-surface-elevated: #512B37;
+
+  /* TEXT */
+  --color-text-primary: #E9D8CE;
+  --color-text-secondary: #B9A5A0;
+  --color-text-muted: #80616E;
+  --color-text-inverse: #1C0C10;
+  --color-text-accent: #F1E194;
+
+  /* BUTTONS */
+  --color-button-primary: #641E32;
+  --color-button-primary-hover: #813148;
+  --color-button-secondary: #3B1421;
+  --color-button-secondary-hover: #49202E;
+  --color-button-text: #FFF6EA;
+
+  /* BORDERS */
+  --color-border: #482630;
+  --color-border-subtle: #38242A;
+  --color-border-strong: #80616E;
+  --color-decoration: #B99A69;
+
+  /* FEEDBACK */
+  --color-success: #82947A;
+  --color-warning: #C18B52;
+  --color-error: #B94E59;
+  --color-info: #7FA6BA;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+
+/* =================================
+   HERO
+================================= */
+
+/* Hero entrance animation */
+
+.hero-content {
+  opacity: 0;
+  animation: hero-fade-up 1.2s ease-out forwards;
+}
+
+.hero-title {
+  animation-delay: 0.15s;
+}
+
+.hero-description {
+  animation-delay: 0.4s;
+}
+
+.hero-button {
+  animation-delay: 0.65s;
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+
+/* Hero featured image */
+
+.hero-featured-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+
+  -webkit-mask-composite: source-in;
+
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+
+  mask-composite: intersect;
 }
-p {
+
+
+/* =================================
+   HEADER AND NAVIGATION
+================================= */
+
+.header-glass {
+  position: fixed;
+  isolation: isolate;
+}
+
+/* Soft transition below header */
+
+.header-glass::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 32px;
+
+  background: linear-gradient(
+    to bottom,
+    var(--color-background),
+    transparent
+  );
+
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Navigation links */
+
+.nav-link {
+  position: relative;
+  color: var(--color-text-primary);
+  transition: color 300ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+  width: calc(100% - 24px);
+  height: 1.5px;
+
+  background-color: var(--color-accent);
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition: transform 300ms ease;
+}
+
+.nav-link:hover {
+  color: var(--color-accent);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
+/* =================================
+   PALETTE COLLAGE
+================================= */
+
+.palette-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  margin-inline: auto;
+}
+
+.palette-collage {
+  display: grid;
+
+  width: 100%;
+  aspect-ratio: 6 / 5;
+
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+
+  gap: 5px;
+  overflow: hidden;
+
+  -webkit-mask-image: none;
+  mask-image: none;
+
+  background: white;
+}
+
+.palette-tile {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.palette-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform 500ms ease;
+}
+
+.palette-tile:hover img {
+  transform: scale(1.1);
+}
+
+/* Individual tile arrangements */
+
+.palette-tile-1 {
+  grid-column: 1 / 3;
+  grid-row: 1 / 2;
+}
+
+.palette-tile-2 {
+  grid-column: 3 / 5;
+  grid-row: 1 / 2;
+}
+
+.palette-tile-3 {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+
+.palette-tile-4 {
+  grid-column: 2 / 4;
+  grid-row: 2 / 3;
+}
+
+.palette-tile-5 {
+  grid-column: 4 / 5;
+  grid-row: 2 / 3;
+}
+
+.palette-tile-6 {
+  grid-column: 1 / 2;
+  grid-row: 3 / 4;
+}
+
+.palette-tile-7 {
+  grid-column: 3 / 4;
+  grid-row: 3 / 4;
+}
+
+.palette-tile-8 {
+  grid-column: 4 / 5;
+  grid-row: 3 / 4;
+}
+
+.palette-tile-9 {
+  grid-column: 2/3;
+  grid-row: 3 / 4;
+}
+
+
+/* =================================
+   PAINTING GALLERY
+================================= */
+
+.painting-gallery {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Horizontal scrolling container */
+
+.art-row {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  scroll-behavior: auto;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+
+.art-row::-webkit-scrollbar {
+  display: none;
+}
+
+.art-row:active {
+  cursor: grabbing;
+}
+
+/* Track containing artwork groups */
+
+.art-track {
+  display: flex;
+  width: max-content;
+}
+
+/* Original and duplicate artwork groups */
+
+.art-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+
+  gap: 24px;
+  padding-right: 24px;
+}
+
+
+/* =================================
+   PAINTING PRODUCT CARD
+================================= */
+
+.painting-card {
+  position: relative;
+  z-index: 1;
+
+  flex: 0 0 clamp(200px, 23vw, 280px);
+  min-width: 0;
+  border: none;
+  transition: z-index 300ms ease;
+}
+
+/* Painting image container */
+
+.painting-card-image {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  aspect-ratio: 1 / 1.35;
+
+  overflow: hidden;
+  border-radius: 12px;
+
+  background: var(--color-surface);
+
+  box-shadow: 0 8px 22px rgb(28 12 16 / 12%);
+
+  transition: box-shadow 500ms ease;
+}
+
+/* Actual painting */
+
+.painting-card-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transform: scale(1);
+
+  transition: transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+/* Subtle overlay */
+
+.painting-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: rgb(28 12 16 / 12%);
+  opacity: 0;
+
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+
+/* =================================
+   PAINTING PRODUCT INFORMATION
+================================= */
+
+.painting-card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  gap: 9px;
+  padding: 13px 2px 0;
+
+  background: transparent;
+}
+
+/* Title and price */
+
+.painting-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+/* Artwork title */
+
+.painting-card-title {
+  min-width: 0;
   margin: 0;
+
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.3;
+
+  color: var(--color-brand);
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* Price */
+
+.painting-card-price {
+  flex-shrink: 0;
+
+  border-radius: 20px;
+
+  color: var(--color-brand-light);
+
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-code {
+/* Description */
+
+.painting-card-description {
+  margin: 0;
+
+  color: var(--color-secondary-dark);
+
+  font-size: 11px;
+  line-height: 1.55;
+    height: calc(2 * 1.55em);
+
+  overflow: hidden;
+}
+
+/* Artwork badge */
+
+.painting-card-badge {
+  align-self: flex-start;
+
+  padding: 5px 9px;
+  border-radius: 20px;
+
+  background: rgb(100 30 50 / 10%);
+  color: var(--color-primary);
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Add to cart button */
+
+.painting-card-button {
+  width: 100%;
+
+  margin-top: 2px;
+  padding: 11px 16px;
+
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 30px;
+
+  background: var(--color-text-secondary);
+  color: var(--color-button-text);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  cursor: pointer;
+
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    transform 300ms ease;
+}
+
+.painting-card-button:active {
+  transform: scale(0.97);
+}
+
+
+/* =================================
+   ART CARD
+================================= */
+
+.art-card {
+  position: relative;
+  flex: 0 0 clamp(190px, 22vw, 270px);
+  min-width: 0;
+
+  transition:
+    transform 450ms ease,
+    box-shadow 450ms ease;
+}
+
+/* Image container */
+
+.art-image {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 4 / 5;
+
+  overflow: hidden;
+  border-radius: 12px;
+
+  background: var(--color-accent-highlight);
+
+  box-shadow: 0 8px 22px rgb(28 12 16 / 12%);
+}
+
+/* Painting image */
+
+.art-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  border-radius: inherit;
+
+  transition: transform 700ms ease;
+}
+
+/* Dark overlay */
+
+.art-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: rgb(28 12 16 / 32%);
+
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+/* Content over painting */
+
+.art-card-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+
+  padding: 20px;
+
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+/* Artwork title */
+
+.art-card-title {
+  margin-bottom: 14px;
+
+  font-family: serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* Add to cart button */
+
+.art-card-button {
+  padding: 11px 22px;
+
+  border-radius: 30px;
+
+  background: var(--color-accent-highlight);
+  color: var(--color-brand);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    transform 300ms ease;
+}
+
+.art-card-button:hover {
+  background: var(--color-accent);
+  color: var(--color-brand);
+}
+
+
+/* =================================
+   GALLERY CONTROLS
+================================= */
+
+.gallery-control {
+  position: absolute;
+  top: 50%;
+  z-index: 20;
+
+  transform: translateY(-50%);
+}
+
+.gallery-control-left {
+  left: 20px;
+}
+
+.gallery-control-right {
+  right: 20px;
+}
+
+.slider-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  color: var(--color-accent-highlight);
+  background: rgb(28 12 16 / 88%);
+
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+
+  transition:
+    background-color 300ms ease,
+    transform 300ms ease;
+}
+
+.slider-control:active {
+  background: rgb(28 12 16 / 88%);
+  transform: scale(0.94);
+}
+
+
+/* =================================
+   ABOUT ARTIST - IMAGE COMPOSITION
+================================= */
+
+.artist-image-wrapper {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+
+  aspect-ratio: 4 / 5;
+}
+
+/* Main image */
+
+.artist-image {
+  position: relative;
+  z-index: 2;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 48% 48% 12px 12px;
+
+  box-shadow: 0 20px 50px rgb(28 12 16 / 13%);
+}
+
+/* Large decorative circle */
+
+.artist-deco-circle {
+  position: absolute;
+  z-index: -2;
+
+  width: 190px;
+  height: 190px;
+
+  top: -55px;
+  right: -55px;
+
+  border-radius: 50%;
+
+  background: var(--color-primary);
+  opacity: 0.12;
+}
+
+/* Organic decorative shape */
+
+.artist-deco-blob {
+  position: absolute;
+  z-index: -1;
+
+  width: 150px;
+  height: 150px;
+
+  bottom: -35px;
+  left: -35px;
+
+  border-radius: 42% 58% 63% 37% / 44% 40% 60% 56%;
+
+  background: var(--color-primary-light);
+  opacity: 0.22;
+}
+
+/* Outlined circle */
+
+.artist-outline-circle {
+  position: absolute;
+  z-index: 3;
+
+  width: 115px;
+  height: 115px;
+
+  top: -35px;
+  left: -35px;
+
+  border: 1px solid var(--color-primary-light);
+  border-radius: 50%;
+
+  opacity: 0.8;
+}
+
+/* Decorative star */
+
+.artist-deco-dots {
+  position: absolute;
+  z-index: 4;
+
+  right: -35px;
+  bottom: 95px;
+
+  color: var(--color-brand-hover);
+  font-size: 42px;
+
+  transform: rotate(15deg);
+}
+
+/* Offset frame */
+
+.artist-image-frame {
+  position: absolute;
+  z-index: 1;
+
+  inset: 14px -14px -14px 14px;
+
+  border: 1px solid var(--color-brand-hover);
+  border-radius: 48% 48% 12px 12px;
+
+  opacity: 0.45;
+}
+
+/* Floating label */
+
+.artist-floating-label {
+  position: absolute;
+  z-index: 5;
+
+  left: -25px;
+  bottom: 45px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 13px 18px;
+
+  background: var(--color-brand);
+  color: var(--color-accent-highlight);
+
+  border-radius: 30px;
+
+  box-shadow: 0 8px 25px rgb(28 12 16 / 16%);
+}
+
+.artist-floating-label span {
+  color: var(--color-primary-subtle);
   font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+}
+
+.artist-floating-label p {
+  font-family: serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+
+/* =================================
+   DESKTOP HOVER EFFECTS
+================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+  /* Product cards */
+
+  .painting-card:hover {
+    z-index: 5;
+  }
+
+  .painting-card:hover .painting-card-image img {
+    transform: scale(1.055);
+  }
+
+  .painting-card:hover .painting-card-overlay {
+    opacity: 1;
+  }
+
+  .painting-card:hover .painting-card-image {
+    box-shadow: 0 14px 30px rgb(28 12 16 / 20%);
+  }
+
+  .painting-card-button:hover {
+    background: var(--color-brand-light);
+    border-color: var(--color-brand-light);
+    color: white;
+  }
+
+  /* Art cards */
+
+  .art-card:hover {
+    transform: translateY(-6px) scale(1.035);
+    z-index: 5;
+  }
+
+  .art-card:hover .art-image {
+    box-shadow: 0 16px 32px rgb(28 12 16 / 20%);
+  }
+
+  .art-card:hover .art-image img {
+    transform: scale(1.045);
+  }
+
+  .art-card:hover .art-overlay,
+  .art-card:hover .art-card-content {
+    opacity: 1;
+  }
+
+  /* Gallery controls */
+
+  .slider-control:hover {
+    background: var(--color-primary-hover);
+  }
+}
+
+
+.footer-links {
+  margin-bottom: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.footer-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin-bottom: 13px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  transition: color 200ms ease, transform 200ms ease;
+}
+
+.footer-link:hover {
+  color: var(--color-accent);
+  transform: translateX(3px);
+}
+
+
+/* =================================
+   TABLET AND MOBILE
+================================= */
+
+@media (max-width: 768px) {
+
+  /* Palette collage */
+
+  .palette-wrapper {
+    max-width: 440px;
+  }
+
+  .palette-collage {
+    gap: 3px;
+  }
+
+  /* Gallery */
+
+  .art-group {
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  /* Product cards */
+
+  .painting-card {
+    flex-basis: clamp(300px, 65vw, 300px);
+  }
+
+  .painting-card-info {
+    gap: 8px;
+    padding-top: 11px;
+  }
+
+  .painting-card-title {
+    font-size: 1rem;
+  }
+
+  .painting-card-description {
+    font-size: 10px;
+  }
+
+  .painting-card-button {
+    padding: 10px 12px;
+  }
+
+  /* Art cards */
+
+  .art-card {
+    flex-basis: clamp(170px, 65vw, 230px);
+  }
+
+  .art-card-content {
+    padding: 16px;
+  }
+
+  .art-card-title {
+    font-size: 1.1rem;
+  }
+
+  /* Gallery controls */
+
+  .gallery-control-left {
+    left: 10px;
+  }
+
+  .gallery-control-right {
+    right: 10px;
+  }
+
+  .slider-control {
+    width: 38px;
+    height: 38px;
+  }
+
+  .slider-control svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+
+/* =================================
+   TOUCH DEVICES
+================================= */
+
+@media (hover: none) {
+
+  .art-overlay {
+    opacity: 1;
+
+    background: linear-gradient(
+      to top,
+      rgb(28 12 16 / 75%),
+      rgb(28 12 16 / 5%) 75%
+    );
+  }
+
+  .art-card-content {
+    opacity: 1;
+  }
+}
+
+
+/* =================================
+   SMALLER PHONES
+================================= */
+
+@media (max-width: 380px) {
+
+  /* Product cards */
+
+  .painting-card {
+    flex-basis: 200px;
+  }
+
+  .painting-card-title {
+    font-size: 1rem;
+  }
+
+  .painting-card-price {
+    padding: 4px 7px;
+    font-size: 12px;
+  }
+
+  .painting-card-info {
+    gap: 7px;
+  }
+
+  .painting-card-description {
+    font-size: 12px;
+  }
+
+  .painting-card-button {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  /* Gallery */
+
+  .art-group {
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  /* Gallery controls */
+
+  .gallery-control-left {
+    left: 6px;
+  }
+
+  .gallery-control-right {
+    right: 6px;
+  }
+
+  .slider-control {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.gallery-pause-button {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.gallery-pause-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-content {
+    opacity: 1;
+    animation: none;
+  }
+
+  .palette-tile img,
+  .painting-card-image img,
+  .painting-card-overlay,
+  .painting-card-image,
+  .painting-card-button,
+  .art-card,
+  .art-image,
+  .art-image img,
+  .art-overlay,
+  .art-card-content,
+  .art-card-button,
+  .slider-control,
+  .nav-link,
+  .nav-link::after {
+    transition: none;
+  }
+}
+
+
+
+/* Category Cards */
+.category-card {
+  position: relative;
+  display: block;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.category-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms ease;
+}
+
+.category-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(28 12 16 / 85%),
+    rgb(28 12 16 / 10%) 65%,
+    transparent
+  );
+  transition: background 400ms ease;
+}
+
+.category-content {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+}
+
+.category-arrow {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 50%;
+  color: white;
+  transition: all 300ms ease;
+}
+
+/* Hover Effects */
+@media (hover: hover) and (pointer: fine) {
+  .category-card:hover .category-overlay {
+    background: linear-gradient(
+      to top,
+      rgb(28 12 16 / 92%),
+      rgb(28 12 16 / 15%) 65%,
+      transparent
+    );
+  }
+
+  .category-card:hover .category-arrow {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-brand);
+  }
+}
+
+/* Motion effects only when reduced motion is not requested */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .category-card:hover .category-image {
+    transform: scale(1.05);
+  }
+
+  .category-card:hover .category-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+
+/* Responsive */
+@media (min-width: 640px) {
+  .category-card {
+    height: 420px;
+  }
+
+  .category-content {
+    padding: 32px;
+  }
+
+}
+
+@media (min-width: 1024px) {
+  .category-card {
+    height: 520px;
+  }
 }
