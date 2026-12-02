@@ -366,7 +366,7 @@ function LandingPage() {
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
 
             <Link
-              to="/categories"
+              to="/collections"
               className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-background transition-all duration-300 hover:-translate-y-1 hover:bg-text-accent sm:w-auto"
             >
               Shop all paintings

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef ,useState} from "react";
 import ArtCard from "./ArtCard";
 import SliderControls from "./SliderControls";
 
@@ -8,6 +8,7 @@ import img3 from "../assets/girl.jpeg";
 import img4 from "../assets/swing.jpeg";
 import img5 from "../assets/village.jpeg";
 import img6 from "../assets/peacock.png";
+import {useCart} from "../context/CartContext.jsx";
 
 const artworks = [
   {
@@ -57,18 +58,24 @@ const artworks = [
 function PaintingRow({ onAddToCart }) {
   const galleryRef = useRef(null);
   const animationFrameRef = useRef(null);
-  const pausedRef = useRef(false);
   const resumeTimerRef = useRef(null);
 const isHoveringRef=useRef(false);
   const firstGroupRef=useRef(null);
   const secondGroupRef=useRef(null);
+  const {addToCart} = useCart();
+
+  const [isManuallyPaused, setIsManuallyPaused] = useState(
+  () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+);
+
+const isManuallyPausedRef = useRef(isManuallyPaused);
+  const pausedRef = useRef(isManuallyPaused);
+
 
   // Automatically scroll the gallery
   useEffect(() => {
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-
-   if(!prefersReducedMotion.matches){
+  
      let previousTime = 0;
     const speed = 35;
 
@@ -102,7 +109,7 @@ if (firstGroup && secondGroup) {
     };
 
     animationFrameRef.current = requestAnimationFrame(animate);
-   }
+   
 
     return () => {
       cancelAnimationFrame(animationFrameRef.current);
@@ -118,7 +125,9 @@ if (firstGroup && secondGroup) {
 
 // Resume only when the mouse is NOT hovering
 const resumeGallery = () => {
-  if (isHoveringRef.current) return;
+  if (isHoveringRef.current || isManuallyPausedRef.current) {
+    return;
+  }
 
   pausedRef.current = false;
 };
@@ -166,8 +175,35 @@ const handleMouseLeave = () => {
     }, 1000);
   };
 
+const toggleAutoScroll = () => {
+  const shouldPause = !isManuallyPausedRef.current;
+
+  isManuallyPausedRef.current = shouldPause;
+  setIsManuallyPaused(shouldPause);
+
+  if (shouldPause) {
+    pauseGallery();
+  } else {
+    resumeGallery();
+  }
+};
+
   return (
     <div className="painting-gallery">
+
+  <button
+  type="button"
+  onClick={toggleAutoScroll}
+  aria-label={
+    isManuallyPaused
+      ? "Play automatic gallery scrolling"
+      : "Pause automatic gallery scrolling"
+  }
+  aria-pressed={isManuallyPaused}
+  className="sr-only focus:not-sr-only focus:absolute focus:z-50 gallery-pause-button"
+>
+  {isManuallyPaused ? "Play" : "Pause"}
+</button>
 
       <div
         className="art-row"
@@ -192,7 +228,7 @@ const handleMouseLeave = () => {
                 description={art.description}
                 price={art.price}
                 badge={art.badge}
-                onAddToCart={onAddToCart}
+                onAddToCart={()=>addToCart(art)}
               />
             ))}
           </div>
@@ -211,7 +247,7 @@ const handleMouseLeave = () => {
                 description={art.description}
                 price={art.price}
                 badge={art.badge}
-                 onAddToCart={onAddToCart}
+                 onAddToCart={()=>addToCart(art)}
               />
             ))}
           </div>
@@ -225,7 +261,7 @@ const handleMouseLeave = () => {
         title={art.title}
         description={art.description}
         price={art.price}
-        onAddToCart={onAddToCart}
+        onAddToCart={()=>addToCart(art)}
       />
     ))}
   </div>
@@ -248,6 +284,8 @@ const handleMouseLeave = () => {
           onClick={() => moveGallery(1)}
         />
       </div>
+
+    
 
     </div>
   );
