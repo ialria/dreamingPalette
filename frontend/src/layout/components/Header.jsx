@@ -2,7 +2,7 @@ import {Link} from 'react-router-dom'
 import { Menu,ShoppingBag} from '../../components/icons'
 import Logo from '../../components/Logo'
 import { navLinks } from '../../constants/sidebarElements'
-import {useCart} from '../../context/CartContext.jsx'
+import {useCart} from '../../customHooks/useCart'
 
 
 function Header({ isMenuOpen, setIsMenuOpen, menuButtonRef }) {

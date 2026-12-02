@@ -8,7 +8,7 @@ import img3 from "../assets/girl.jpeg";
 import img4 from "../assets/swing.jpeg";
 import img5 from "../assets/village.jpeg";
 import img6 from "../assets/peacock.png";
-import {useCart} from "../context/CartContext.jsx";
+import {useCart} from "../customHooks/useCart"
 
 const artworks = [
   {
