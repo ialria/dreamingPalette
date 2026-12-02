@@ -9,12 +9,11 @@ import { ArrowRight,MessageCircle, ArrowUpRight } from "../components/icons";
 import { Link } from "react-router-dom";
 
 function LandingPage() {
-
   const categories=[ { id: 1, image: img1, title: "The Quiet Bloom" },
     { id: 2, image: img2, title: "Golden Hour" },]
     
   return (
- <main>
+ <>
 
   {/* hero-section */}
 
@@ -57,14 +56,14 @@ function LandingPage() {
         in the little things.
       </p>
 
-      <button
-        className="hero-button hero-content mt-8
+      <Link to="/all-paintings"
+        className="hero-button hero-content mt-8 inline-flex z-20 relative 
                    rounded-full bg-accent
                    px-6 py-3 text-sm
                    tracking-wider text-text-inverse"
       >
         Explore Collection
-      </button>
+      </Link>
 
     </div>
 
@@ -276,13 +275,13 @@ function LandingPage() {
             the ordinary.
           </p>
 
-          <button className="mt-8 border font-semibold
+          <Link to="/aboutUs" className="mt-8 border font-semibold
                              px-7 py-3 text-xs uppercase
                              tracking-[0.2em]
                              transition-all duration-300
-                             hover:bg-success hover:text-white bg-accent-cool rounded-4xl">
+                             hover:bg-success hover:text-white bg-accent-cool rounded-4xl inline-flex relative">
             Discover the Artist
-          </button>
+          </Link>
 
         </div>
 
@@ -393,7 +392,7 @@ function LandingPage() {
       </div>
     </section>
 
-</main>
+</>
   );
 }
 

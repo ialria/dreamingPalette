@@ -36,13 +36,13 @@ function Footer() {
           <div className="flex flex-col items-start">
             <h3 className="footer-links">Explore</h3>
 
-            <Link className="footer-link" to="/categories">
+            <Link className="footer-link" to="/all-paintings">
               All Paintings
             </Link>
-            <Link className="footer-link" to="/categories">
-              Categories
+            <Link className="footer-link" to="/collections">
+              Collections
             </Link>
-            <Link className="footer-link" to="/#new-arrivals">
+            <Link className="footer-link" to="/new-arrivals">
               New Arrivals
             </Link>
             <Link className="footer-link" to="/aboutUs">

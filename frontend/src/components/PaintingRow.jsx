@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from "react";
 import ArtCard from "./ArtCard";
 import SliderControls from "./SliderControls";
@@ -60,10 +59,17 @@ function PaintingRow({ onAddToCart }) {
   const animationFrameRef = useRef(null);
   const pausedRef = useRef(false);
   const resumeTimerRef = useRef(null);
+const isHoveringRef=useRef(false);
+  const firstGroupRef=useRef(null);
+  const secondGroupRef=useRef(null);
 
   // Automatically scroll the gallery
   useEffect(() => {
-    let previousTime = 0;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+
+   if(!prefersReducedMotion.matches){
+     let previousTime = 0;
     const speed = 35;
 
     const animate = (currentTime) => {
@@ -76,11 +82,18 @@ function PaintingRow({ onAddToCart }) {
           gallery.scrollLeft += (speed * elapsed) / 1000;
 
           // Loop back when the first group has passed
-          const loopPoint = gallery.scrollWidth / 2;
+      const firstGroup = firstGroupRef.current;
+const secondGroup = secondGroupRef.current;
 
-          if (loopPoint > 0 && gallery.scrollLeft >= loopPoint) {
-            gallery.scrollLeft -= loopPoint;
-          }
+if (firstGroup && secondGroup) {
+  const loopPoint =
+    secondGroup.offsetLeft - firstGroup.offsetLeft;
+
+  if (loopPoint > 0 && gallery.scrollLeft >= loopPoint) {
+    gallery.scrollLeft -= loopPoint;
+  }
+}
+
         }
       }
 
@@ -89,6 +102,7 @@ function PaintingRow({ onAddToCart }) {
     };
 
     animationFrameRef.current = requestAnimationFrame(animate);
+   }
 
     return () => {
       cancelAnimationFrame(animationFrameRef.current);
@@ -97,15 +111,17 @@ function PaintingRow({ onAddToCart }) {
   }, []);
 
   // Pause automatic scrolling
-  const pauseGallery = () => {
-    pausedRef.current = true;
-    clearTimeout(resumeTimerRef.current);
-  };
+ const pauseGallery = () => {
+  pausedRef.current = true;
+  clearTimeout(resumeTimerRef.current);
+};
 
-  // Resume automatic scrolling
-  const resumeGallery = () => {
-    pausedRef.current = false;
-  };
+// Resume only when the mouse is NOT hovering
+const resumeGallery = () => {
+  if (isHoveringRef.current) return;
+
+  pausedRef.current = false;
+};
 
   // Move the gallery with the arrow controls
   const moveGallery = (direction) => {
@@ -115,22 +131,38 @@ function PaintingRow({ onAddToCart }) {
 
     pauseGallery();
 
-    gallery.scrollBy({
-      left: direction * 350,
-      behavior: "smooth",
-    });
+   const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+gallery.scrollBy({
+  left: direction * 350,
+  behavior: prefersReducedMotion ? "instant" : "smooth",
+});
 
     resumeTimerRef.current = setTimeout(() => {
       resumeGallery();
     }, 650);
   };
 
+const handleMouseEnter = () => {
+  isHoveringRef.current = true;
+  pauseGallery();
+};
+
+const handleMouseLeave = () => {
+  isHoveringRef.current = false;
+  resumeGallery();
+};
+
   // Pause while the user manually scrolls
   const handleWheel = () => {
     pauseGallery();
 
     resumeTimerRef.current = setTimeout(() => {
+        if (!isHoveringRef.current) {
       resumeGallery();
+    }
     }, 1000);
   };
 
@@ -140,8 +172,8 @@ function PaintingRow({ onAddToCart }) {
       <div
         className="art-row"
         ref={galleryRef}
-        onMouseEnter={pauseGallery}
-        onMouseLeave={resumeGallery}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         onPointerDown={pauseGallery}
         onPointerUp={resumeGallery}
         onPointerCancel={resumeGallery}
@@ -150,7 +182,7 @@ function PaintingRow({ onAddToCart }) {
         <div className="art-track">
 
           {/* Original artwork group */}
-          <div className="art-group">
+          <div className="art-group" ref={firstGroupRef}>
             {artworks.map((art) => (
               <ArtCard
                 key={art.id}
@@ -168,7 +200,7 @@ function PaintingRow({ onAddToCart }) {
           {/* Duplicate group for continuous scrolling */}
           <div
             className="art-group"
-          
+            ref={secondGroupRef}
           >
             {artworks.map((art) => (
               <ArtCard
@@ -183,6 +215,20 @@ function PaintingRow({ onAddToCart }) {
               />
             ))}
           </div>
+
+           <div className="art-group">
+    {artworks.map((art) => (
+      <ArtCard
+      key={`third-${art.id}`}
+        variant="painting"
+        image={art.image}
+        title={art.title}
+        description={art.description}
+        price={art.price}
+        onAddToCart={onAddToCart}
+      />
+    ))}
+  </div>
 
         </div>
       </div>

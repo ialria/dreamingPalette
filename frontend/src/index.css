@@ -293,7 +293,7 @@
 }
 
 .palette-tile-6 {
-  grid-column: 1 / 3;
+  grid-column: 1 / 2;
   grid-row: 3 / 4;
 }
 
@@ -308,7 +308,7 @@
 }
 
 .palette-tile-9 {
-  grid-column: 2 / 3;
+  grid-column: 2/3;
   grid-row: 3 / 4;
 }
 
@@ -1197,10 +1197,6 @@
 
 /* Hover Effects */
 @media (hover: hover) and (pointer: fine) {
-  .category-card:hover .category-image {
-    transform: scale(1.05);
-  }
-
   .category-card:hover .category-overlay {
     background: linear-gradient(
       to top,
@@ -1211,12 +1207,23 @@
   }
 
   .category-card:hover .category-arrow {
-    transform: translate(2px, -2px);
     background: var(--color-accent);
     border-color: var(--color-accent);
     color: var(--color-brand);
   }
 }
+
+/* Motion effects only when reduced motion is not requested */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .category-card:hover .category-image {
+    transform: scale(1.05);
+  }
+
+  .category-card:hover .category-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
 
 /* Responsive */
 @media (min-width: 640px) {

@@ -2,7 +2,7 @@ import {Link} from 'react-router-dom'
 import { Menu,ShoppingBag} from '../../components/icons'
 import Logo from '../../components/Logo'
 import { navLinks } from '../../constants/sidebarElements'
-function Header({ isMenuOpen, setIsMenuOpen }) {
+function Header({ isMenuOpen, setIsMenuOpen, menuButtonRef }) {
   return <header className='fixed top-0  left-0 z-50 px-4 py-2 md:px-8 w-full bg-background/75 backdrop-blur-md header-glass'>
 
     <div className='flex items-center justify-between'>
@@ -10,9 +10,9 @@ function Header({ isMenuOpen, setIsMenuOpen }) {
     
       <div className="flex ">
         <>
-        <button onClick={
+        <button ref={menuButtonRef} onClick={
             ()=>{
-                setIsMenuOpen(prev=>!prev)}} className="md:hidden" aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}  aria-expanded={isMenuOpen}><Menu /></button>
+                setIsMenuOpen(prev=>!prev)}} className="md:hidden" aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}  aria-expanded={isMenuOpen} aria-controls="mobile-navigation"><Menu /></button>
 
 </>
 <Link to="/" className="flex items-center">
