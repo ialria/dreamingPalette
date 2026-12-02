@@ -55,7 +55,7 @@ const artworks = [
   }
 ];
 
-function PaintingRow({ onAddToCart }) {
+function PaintingRow() {
   const galleryRef = useRef(null);
   const animationFrameRef = useRef(null);
   const resumeTimerRef = useRef(null);
