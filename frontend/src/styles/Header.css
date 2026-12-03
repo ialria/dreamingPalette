@@ -1,0 +1,147 @@
+
+/* =================================
+   HEADER BASE
+================================= */
+
+.header-glass {
+  --header-text: var(--color-text-primary);
+  --header-hover: var(--color-accent);
+  --header-fade: var(--color-brand);
+
+  isolation: isolate;
+
+  color: var(--header-text);
+  background-color: rgb(28 12 16 / 92%);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+ /* -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 60%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 60%,
+    transparent 100%
+  ); */
+  transition:
+    background-color 400ms ease,
+    color 400ms ease;
+}
+
+/* =================================
+   DARK THEME
+================================= */
+
+.header-glass--dark {
+  --header-text: var(--color-text-primary);
+  --header-hover: var(--color-accent);
+  --header-fade: var(--color-brand);
+--header-bg: var(--color-background);
+  background-color: var(--color-background);
+}
+
+/* =================================
+   LIGHT THEME
+================================= */
+
+.header-glass--light {
+  --header-text: var(--color-brand);
+  --header-hover: var(--color-primary);
+  --header-fade: var(--color-accent-highlight);
+--header-bg: var(--color-button-text);
+  background-color: var(--color-button-text);
+}
+
+/* secondry light */
+
+.header-glass--secondary-light {
+  --header-text: var(--color-brand);
+  --header-hover: var(--color-primary);
+  --header-fade: var(--color-accent-highlight);
+--header-bg: var(--color-accent-highlight);
+  background-color: var(--color-accent-highlight);
+}
+
+/* =================================
+   BOTTOM FADE
+================================= */
+
+.header-glass::after {
+  content: "";
+
+  position: absolute;
+  z-index: 0;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 18px;
+
+
+  
+   background: linear-gradient(
+    to bottom,
+    var(--header-bg) 0%,
+    color-mix(in srgb, var(--header-bg) 75%, transparent) 25%,
+    color-mix(in srgb, var(--header-bg) 40%, transparent) 55%,
+    color-mix(in srgb, var(--header-bg) 12%, transparent) 80%,
+    transparent 100%
+  );
+
+  pointer-events: none;
+
+  transition: background 400ms ease;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.nav-link {
+  color: var(--header-text);
+  transition: color 300ms ease;
+}
+
+.nav-link::after {
+  content: "";
+
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+
+  width: calc(100% - 24px);
+  height: 1.5px;
+
+  background-color: var(--header-hover);
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition: transform 300ms ease;
+}
+
+.nav-link:hover {
+  color: var(--header-hover);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .header-glass,
+  .header-glass::after,
+  .nav-link,
+  .nav-link::after {
+    transition: none;
+  }
+}

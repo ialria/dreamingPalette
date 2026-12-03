@@ -4,7 +4,7 @@ import heroBackground from "../../assets/background.png";
 
 function HeroSection(){
 
-return <section
+return <section   data-header-theme="dark"   data-header-fade="#1C0C10"
   className="relative pt-12 isolate overflow-hidden bg-brand"
   style={{
     backgroundImage: `

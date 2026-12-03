@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 function Footer() {
   return (
-    <footer className="bg-background footer-section px-6 sm:px-10 lg:px-16 pt-14 pb-5">
+    <footer data-header-theme="dark"   data-header-fade="#1C0C10" className="bg-background footer-section px-6 sm:px-10 lg:px-16 pt-14 pb-5">
 
       {/* Main Footer */}
       <div className="flex flex-col md:flex-row gap-12 lg:gap-20">
