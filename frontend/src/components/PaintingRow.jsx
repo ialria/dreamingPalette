@@ -1,59 +1,8 @@
 import { useEffect, useRef ,useState} from "react";
 import ArtCard from "./ArtCard";
 import SliderControls from "./SliderControls";
-
-import img1 from "../assets/flowerVase.jpeg";
-import img2 from "../assets/girl-on-lily-leaf.jpeg";
-import img3 from "../assets/girl.jpeg";
-import img4 from "../assets/swing.jpeg";
-import img5 from "../assets/village.jpeg";
-import img6 from "../assets/peacock.png";
 import {useCart} from "../customHooks/useCart"
-
-const artworks = [
-  {
-    id: 1,
-    image: img1,
-    title: "The Quiet Bloom",
-    description: "A delicate celebration of flowers, colour and quiet moments.",
-    price: "Rs. 8,500",
-  },
-  {
-    id: 2,
-    image: img2,
-    title: "Golden Hour",
-    description: "A dreamy scene inspired by the warmth of golden light.",
-    price: "Rs. 9,000",
-  },
-  {
-    id: 3,
-    image: img3,
-    title: "A Moment in Blue",
-    description: "An expressive artwork capturing everyday beauty.",
-    price: "Rs. 7,500",
-  },
-  {
-    id: 4,
-    image: img4,
-    title: "Soft Memories",
-    description: "A gentle reminder of the moments we hold close.",
-    price: "Rs. 8,000",
-  },
-  {
-    id: 5,
-    image: img5,
-    title: "Beyond the Garden",
-    description: "A peaceful escape into colour and imagination.",
-    price: "Rs. 9,500",
-  },
-    {
-    id: 6,
-    image: img6,
-    title: "Beyond the Garden",
-    description: "A peaceful escape into colour and imagination.",
-    price: "Rs. 9,500",
-  }
-];
+import {artworks} from "../data/artworks"
 
 function PaintingRow() {
   const galleryRef = useRef(null);
@@ -227,8 +176,9 @@ const toggleAutoScroll = () => {
                 title={art.title}
                 description={art.description}
                 price={art.price}
-                badge={art.badge}
-                onAddToCart={()=>addToCart(art)}
+                 originalPrice={art.originalPrice}
+  isSold={art.isSold}
+  onAddToCart={() => addToCart(art)}
               />
             ))}
           </div>
@@ -246,8 +196,9 @@ const toggleAutoScroll = () => {
                 title={art.title}
                 description={art.description}
                 price={art.price}
-                badge={art.badge}
-                 onAddToCart={()=>addToCart(art)}
+                originalPrice={art.originalPrice}
+  isSold={art.isSold}
+  onAddToCart={() => addToCart(art)}
               />
             ))}
           </div>
@@ -260,8 +211,9 @@ const toggleAutoScroll = () => {
         image={art.image}
         title={art.title}
         description={art.description}
-        price={art.price}
-        onAddToCart={()=>addToCart(art)}
+        originalPrice={art.originalPrice}
+  isSold={art.isSold}
+  onAddToCart={() => addToCart(art)}
       />
     ))}
   </div>

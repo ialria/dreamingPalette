@@ -7,6 +7,7 @@ import artistImage from "../assets/girl.jpeg"
 import PaletteCollage from "../components/PaletteCollage";
 import { ArrowRight,MessageCircle, ArrowUpRight } from "../components/icons";
 import { Link } from "react-router-dom";
+import LinkButton from "../components/LinkButton"
 
 function LandingPage() {
   const categories=[ { id: 1, image: img1, title: "The Quiet Bloom" },
@@ -56,14 +57,11 @@ function LandingPage() {
         in the little things.
       </p>
 
-      <Link to="/all-paintings"
-        className="hero-button hero-content mt-8 inline-flex z-20 relative 
-                   rounded-full bg-accent
-                   px-6 py-3 text-sm
-                   tracking-wider text-text-inverse"
+      <LinkButton to="/all-paintings"
+      variant="hero"
       >
         Explore Collection
-      </Link>
+      </LinkButton>
 
     </div>
 
@@ -275,13 +273,9 @@ function LandingPage() {
             the ordinary.
           </p>
 
-          <Link to="/aboutUs" className="mt-8 border font-semibold
-                             px-7 py-3 text-xs uppercase
-                             tracking-[0.2em]
-                             transition-all duration-300
-                             hover:bg-success hover:text-white bg-accent-cool rounded-4xl inline-flex relative">
+          <LinkButton to="/aboutUs" variant="artist">
             Discover the Artist
-          </Link>
+          </LinkButton>
 
         </div>
 
@@ -365,24 +359,26 @@ function LandingPage() {
           {/* Buttons */}
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
 
-            <Link
+            <LinkButton
               to="/collections"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-background transition-all duration-300 hover:-translate-y-1 hover:bg-text-accent sm:w-auto"
+              variant="primary"
+              icon={<ArrowRight  size={16}/>}
+              iconPosition="right"
+              
             >
               Shop all paintings
-              <ArrowRight
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </Link>
+            
+            </LinkButton>
 
-            <Link
+            <LinkButton
               to="/contact"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary-subtle/50 bg-transparent px-7 py-3.5 text-sm font-medium text-text-primary transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-surface sm:w-auto"
+            variant="secondary"
+            icon={ <MessageCircle size={16} />}
+            iconPosition="left"
             >
-              <MessageCircle size={16} />
+             
               Ask about a piece
-            </Link>
+            </LinkButton>
 
           </div>
 
