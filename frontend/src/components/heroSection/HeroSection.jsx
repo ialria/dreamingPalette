@@ -44,7 +44,7 @@ return <section
       </p>
 
       <LinkButton to="/all-paintings"
-      variant="hero"
+      variant="hero" className="hero-content hero-button"
       >
         Explore Collection
       </LinkButton>

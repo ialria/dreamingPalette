@@ -212,6 +212,7 @@ const toggleAutoScroll = () => {
         title={art.title}
         description={art.description}
         originalPrice={art.originalPrice}
+        price={art.price}
   isSold={art.isSold}
   onAddToCart={() => addToCart(art)}
       />
