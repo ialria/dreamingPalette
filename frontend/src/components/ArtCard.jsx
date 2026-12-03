@@ -6,7 +6,6 @@ function ArtCard({
   price = null,
   originalPrice = null,
   isSold = false,
-  badge = "",
   className = "",
   variant = "category",
   onAddToCart,
