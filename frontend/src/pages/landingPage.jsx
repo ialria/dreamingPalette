@@ -1,13 +1,12 @@
 
-import heroBackground from "../assets/background.png"
 import PaintingRow from "../components/PaintingRow"
 import img1 from "../assets/girl.jpeg"
 import img2 from "../assets/village.jpeg"
 import artistImage from "../assets/girl.jpeg"
-import PaletteCollage from "../components/PaletteCollage";
 import { ArrowRight,MessageCircle, ArrowUpRight } from "../components/icons";
 import { Link } from "react-router-dom";
 import LinkButton from "../components/LinkButton"
+import HeroSection from "../components/heroSection/HeroSection"
 
 function LandingPage() {
   const categories=[ { id: 1, image: img1, title: "The Quiet Bloom" },
@@ -17,62 +16,7 @@ function LandingPage() {
  <>
 
   {/* hero-section */}
-
-<section
-  className="relative pt-12 isolate overflow-hidden bg-brand"
-  style={{
-    backgroundImage: `
-  
-      url(${heroBackground})
-    `,
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-  }}
->
-  {/* Soft overlay to unify the background */}
-  <div className="absolute inset-0 bg-brand/35" />
-
-  {/* Hero content */}
-  <div className="relative z-10 mx-auto grid
-                  max-w-7xl grid-cols-1
-                  items-center gap-10
-                  px-6 py-12
-                  md:grid-cols-2 md:gap-12
-                  md:px-10 md:py-12">
-
-    {/* Left: Text */}
-    <div className="flex flex-col items-start md:-translate-y-6">
-
-      <h1 className="hero-content hero-title
-                     mb-5 text-accent-highlight
-                     text-[clamp(4rem,9vw,8rem)]
-                     font-bold uppercase tracking-widest">
-        Reverie<span className="text-accent">.</span>
-      </h1>
-
-      <p className="hero-content hero-description
-                    max-w-md text-sm leading-7">
-        A collection of paintings for the dreamers,
-        the observers, and those who find beauty
-        in the little things.
-      </p>
-
-      <LinkButton to="/all-paintings"
-      variant="hero"
-      >
-        Explore Collection
-      </LinkButton>
-
-    </div>
-
-    {/* Right: Artwork */}
-  {/* Right: Painting Palette */}
-<div className="hero-content relative w-full">
-  <PaletteCollage />
-</div>
-
-  </div>
-</section>
+<HeroSection />
 
 
 <section className="featured-section bg-button-text py-20 md:py-28">
