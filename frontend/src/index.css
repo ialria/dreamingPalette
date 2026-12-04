@@ -1,5 +1,6 @@
 @import "tailwindcss";
-@import "./components/heroSection/Hero.css";
+@import "./styles/Hero.css";
+@import "./styles/Header.css";
 
 /* =================================
    GLOBAL
@@ -70,71 +71,6 @@
   --color-error: #B94E59;
   --color-info: #7FA6BA;
 }
-
-
-/* =================================
-   HEADER AND NAVIGATION
-================================= */
-
-.header-glass {
-  position: fixed;
-  isolation: isolate;
-}
-
-/* Soft transition below header */
-
-.header-glass::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  height: 32px;
-
-  background: linear-gradient(
-    to bottom,
-    var(--color-background),
-    transparent
-  );
-
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-/* Navigation links */
-
-.nav-link {
-  position: relative;
-  color: var(--color-text-primary);
-  transition: color 300ms ease;
-}
-
-.nav-link::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 12px;
-  width: calc(100% - 24px);
-  height: 1.5px;
-
-  background-color: var(--color-accent);
-
-  transform: scaleX(0);
-  transform-origin: right;
-
-  transition: transform 300ms ease;
-}
-
-.nav-link:hover {
-  color: var(--color-accent);
-}
-
-.nav-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-
 
 /* =================================
    PAINTING GALLERY
@@ -966,9 +902,7 @@
   .art-overlay,
   .art-card-content,
   .art-card-button,
-  .slider-control,
-  .nav-link,
-  .nav-link::after {
+  .slider-control {
     transition: none;
   }
 }
