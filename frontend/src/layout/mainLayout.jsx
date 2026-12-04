@@ -1,9 +1,11 @@
 import { Outlet } from "react-router-dom";
-import Header from "./components/Header";
 import Footer from "./Footer";
 import { useState, useRef, useLayoutEffect } from "react";
 import Overlay from "./components/Overlay";
 import SideBar from "./components/SideBar";
+import Header from "./components/header";
+
+
 function MainLayout() {
   const menuButtonRef = useRef(null);
   const drawerRef = useRef(null);
