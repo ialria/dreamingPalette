@@ -1,15 +1,7 @@
 import LinkButton from "../LinkButton";
 import heroImage from "../../assets/heroImage.jpeg";
 
-/*
-  One painting cut into tiles. Every tile shows the SAME image: the <img> is as
-  big as the whole frame and shifted back by the tile's position, so each tile
-  reveals exactly the slice of the painting at that spot.
 
-  Tile values are percentages of the frame:
-  x, y = top-left corner, w, h = size, delay = start time (s),
-  fromX / fromY / rotate = where the tile starts before it settles.
-*/
 const IMAGE_WIDTH = 1400;
 const IMAGE_HEIGHT = 1400;
 
