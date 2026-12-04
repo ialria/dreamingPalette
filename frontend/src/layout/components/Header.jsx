@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, ShoppingBag } from "../../components/icons";
@@ -28,22 +27,18 @@ function Header({ isMenuOpen, setIsMenuOpen, menuButtonRef }) {
       const activeSection = [...sections].find((section) => {
         const rect = section.getBoundingClientRect();
 
-        return (
-          rect.top <= headerBottom &&
-          rect.bottom > headerBottom
-        );
+        return rect.top <= headerBottom && rect.bottom > headerBottom;
       });
       if (activeSection) {
-  header.style.setProperty(
-    "--header-fade",
-    activeSection.dataset.headerFade || "transparent"
-  );
-}
-      const nextTheme =
-        activeSection?.dataset.headerTheme || "dark";
+        header.style.setProperty(
+          "--header-fade",
+          activeSection.dataset.headerFade || "transparent",
+        );
+      }
+      const nextTheme = activeSection?.dataset.headerTheme || "dark";
 
       setHeaderTheme((currentTheme) =>
-        currentTheme === nextTheme ? currentTheme : nextTheme
+        currentTheme === nextTheme ? currentTheme : nextTheme,
       );
     };
 
@@ -76,9 +71,7 @@ function Header({ isMenuOpen, setIsMenuOpen, menuButtonRef }) {
             onClick={() => setIsMenuOpen((prev) => !prev)}
             className="md:hidden"
             aria-label={
-              isMenuOpen
-                ? "Close navigation menu"
-                : "Open navigation menu"
+              isMenuOpen ? "Close navigation menu" : "Open navigation menu"
             }
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"

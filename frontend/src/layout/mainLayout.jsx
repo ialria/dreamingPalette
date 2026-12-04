@@ -3,8 +3,7 @@ import Footer from "./Footer";
 import { useState, useRef, useLayoutEffect } from "react";
 import Overlay from "./components/Overlay";
 import SideBar from "./components/SideBar";
-import Header from "./components/header";
-
+import Header from "./components/Header";
 
 function MainLayout() {
   const menuButtonRef = useRef(null);
