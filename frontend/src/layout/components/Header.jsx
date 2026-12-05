@@ -8,6 +8,8 @@ import { useCart } from "../../customHooks/useCart";
 function Header({ isMenuOpen, setIsMenuOpen, menuButtonRef }) {
   const { cartCount } = useCart();
   const [headerTheme, setHeaderTheme] = useState("dark");
+
+  console.log("Header theme:", headerTheme);
   const headerRef = useRef(null);
   const location = useLocation();
 

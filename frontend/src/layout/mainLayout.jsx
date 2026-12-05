@@ -124,7 +124,7 @@ function MainLayout() {
   }, [isMenuOpen]);
 
   return (
-    <div className="min-h-screen bg-brand text-text-primary">
+    <div className="min-h-screen text-text-primary">
       <div inert={isMenuOpen}>
         <Header
           isMenuOpen={isMenuOpen}
@@ -132,7 +132,7 @@ function MainLayout() {
           menuButtonRef={menuButtonRef}
         />
 
-        <main className="pt-20 md:pt-24 ">
+        <main className=" ">
           <Outlet />
         </main>
         <Footer />
@@ -146,6 +146,12 @@ function MainLayout() {
         drawerRef={drawerRef}
       />
     </div>
+
+    // <div className="min-h-screen bg-red-500 p-10">
+    //   <h1 className="text-4xl text-white">
+    //     TEST MAIN LAYOUT
+    //   </h1>
+    // </div>
   );
 }
 

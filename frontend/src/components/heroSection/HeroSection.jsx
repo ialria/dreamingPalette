@@ -12,7 +12,8 @@ function HeroSection() {
       {/* Background image */}
       <div
         className="hero-background"
-        style={{ backgroundImage: `url(${heroImage})` }}
+        style={{ backgroundImage: `url(${heroImage})`,
+      objectPosition:`center`,objectFit:`cover` }}
         aria-hidden="true"
       />
 

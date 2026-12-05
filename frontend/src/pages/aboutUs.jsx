@@ -6,7 +6,7 @@ function AboutUsPage() {
     <section
       data-header-theme="light"
       data-header-fade="var(--color-button-text)"
-      className="bg-button-text py-12 px-4 overflow-x-clip flex flex-col items-center"
+      className="bg-button-text py-24 px-4 overflow-x-clip flex flex-col items-center"
     >
       <h2 className="text-center text-background-alt font-bold text-3xl sm:text-4xl ">
         Meet the Artist
