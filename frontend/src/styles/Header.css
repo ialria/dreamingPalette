@@ -5,6 +5,22 @@
   initial-value: #1c0c10;
 }
 
+.mobile-menu-button{
+      display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--header-text);
+
+  position: relative;
+  z-index: 10;
+
+  min-width: 44px;
+  min-height: 44px;
+
+  cursor: pointer;
+}
+
 /* =================================
    HEADER BASE
 ================================= */

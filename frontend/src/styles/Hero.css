@@ -135,6 +135,6 @@
   }
 
   .hero-title {
-    font-size: clamp(4rem, 17vw, 6rem);
+    font-size: clamp(3rem, 17vw, 5rem);
   }
 }

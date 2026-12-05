@@ -12,9 +12,10 @@ function HeroSection() {
       {/* Background image */}
       <div
         className="hero-background"
-        style={{ backgroundImage: `url(${heroImage})`,
-      objectPosition:`center`,objectFit:`cover` }}
+        style={{ backgroundImage: `url(${heroImage})` }}
         aria-hidden="true"
+        role="img"
+        aria-label="A painting of flowers"
       />
 
       {/* Burgundy overlay */}

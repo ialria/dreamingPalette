@@ -76,7 +76,7 @@ function AboutUsPage() {
       </div>
 <div className="thank-you-wrapper w-full relative my-8 lg:my-24">
    <div className="splash-wrapper">
-          <img src={splash} className="splash"/>
+          <img src={splash} className="splash" alt=""/>
         </div>
 <div className="thank-you-call w-full max-w-2xl mx-auto mt-8 py-6 px-6 sm:px-12 rounded-3xl sm:rounded-full text-center bg-background">
        

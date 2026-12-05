@@ -32,7 +32,7 @@ function CollectionPage() {
 <div className="collection-content mt-3">
   <h2 className="text-button-primary font-extrabold text-2xl tracking-[0.12em]">Prints</h2>
   <p className="text-primary-light text-sm my-2">	A little piece of the artist's imagination, made for your walls.</p>
-  <Link to="/original-paintings" className="text-text-muted hover:text-accent">View Collection</Link>
+  <Link to="/prints" className="text-text-muted hover:text-accent">View Collection</Link>
 </div>
   </div>
   

@@ -132,7 +132,7 @@ function MainLayout() {
           menuButtonRef={menuButtonRef}
         />
 
-        <main className=" ">
+        <main className="">
           <Outlet />
         </main>
         <Footer />

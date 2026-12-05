@@ -940,8 +940,8 @@ border-radius: 28px;
   inset: 0;
   background: linear-gradient(
     to top,
-    (var(--color-background)/ 85%),
-    (var(--color-background) / 10%) 65%,
+      color-mix(in srgb, var(--color-background) 85%, transparent),
+    color-mix(in srgb, var(--color-background) 10%, transparent) 65%,
     transparent
   );
   transition: background 400ms ease;
@@ -976,8 +976,8 @@ border-radius: 28px;
   .collection-card:hover .collection-overlay ,.category-card:hover .category-overlay {
     background: linear-gradient(
       to top,
-      rgb(28 12 16 / 92%),
-      rgb(28 12 16 / 15%) 65%,
+       color-mix(in srgb, var(--color-background) 85%, transparent),
+    color-mix(in srgb, var(--color-background) 10%, transparent) 65%,
       transparent
     );
   }

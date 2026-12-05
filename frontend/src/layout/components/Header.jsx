@@ -9,7 +9,7 @@ function Header({ isMenuOpen, setIsMenuOpen, menuButtonRef }) {
   const { cartCount } = useCart();
   const [headerTheme, setHeaderTheme] = useState("dark");
 
-  console.log("Header theme:", headerTheme);
+//   console.log("Header theme:", headerTheme);
   const headerRef = useRef(null);
   const location = useLocation();
 
@@ -71,7 +71,7 @@ function Header({ isMenuOpen, setIsMenuOpen, menuButtonRef }) {
           <button
             ref={menuButtonRef}
             onClick={() => setIsMenuOpen((prev) => !prev)}
-            className="md:hidden"
+            className="md:hidden mobile-menu-button"
             aria-label={
               isMenuOpen ? "Close navigation menu" : "Open navigation menu"
             }
