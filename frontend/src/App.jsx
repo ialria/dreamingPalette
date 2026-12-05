@@ -10,6 +10,8 @@ import AllPaintingsPage from './pages/AllPaintingsPage'
 import ShippingPage from './pages/ShippingPage'
 import ReturnsPage from './pages/ReturnsPage'
 import NewArrivalsPage from './pages/NewArrivalsPage'
+import OriginalPaintingsPage from './pages/OriginalPaintingsPage'
+import PrintsPage from './pages/PrintsPage'
 function App() {
 
   return (
@@ -27,6 +29,8 @@ function App() {
             <Route path="/shipping" element={<ShippingPage />} />
              <Route path="/all-paintings" element={<AllPaintingsPage />} />
             <Route path="/new-arrivals" element={<NewArrivalsPage />} />
+<Route path="/original-paintings" element={<OriginalPaintingsPage />} />
+<Route path="/prints" element={<PrintsPage />} />
           </Route>
         </Routes>
 

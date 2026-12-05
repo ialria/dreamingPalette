@@ -5,6 +5,22 @@
   initial-value: #1c0c10;
 }
 
+.mobile-menu-button{
+      display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--header-text);
+
+  position: relative;
+  z-index: 10;
+
+  min-width: 44px;
+  min-height: 44px;
+
+  cursor: pointer;
+}
+
 /* =================================
    HEADER BASE
 ================================= */
@@ -26,6 +42,29 @@
     color 650ms ease,
     --header-bg 750ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+
+/* =================================
+   HERO THEME - TRANSPARENT HEADER
+================================= */
+
+.header-glass--hero {
+  --header-text: var(--color-text-primary);
+  --header-hover: var(--color-accent);
+  --header-fade: transparent;
+  --header-bg: transparent;
+
+  background-color: transparent;
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Remove the bottom gradient on the hero */
+.header-glass--hero::after {
+  display: none;
+}
+
 
 /* =================================
    DARK THEME
