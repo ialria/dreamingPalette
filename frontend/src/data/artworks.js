@@ -25,7 +25,7 @@ export const artworks = [
     isSold: false,
     badge: "Best Seller",
 
-    createdAt: "2026-12-10T10:00:00",
+    createdAt: "2026-12-10T10:00:00+05:00",
   },
 
   {
@@ -46,7 +46,7 @@ export const artworks = [
     isSold: false,
     badge: "New Arrival",
 
-    createdAt: "2026-12-20T12:00:00",
+    createdAt: "2026-12-20T12:00:00+05:00",
   },
 
   {
@@ -67,7 +67,7 @@ export const artworks = [
     isSold: true,
     badge: null,
 
-    createdAt: "2026-11-15T09:00:00",
+    createdAt: "2026-11-15T09:00:00+05:00",
   },
 
   {
@@ -88,7 +88,7 @@ export const artworks = [
     isSold: false,
     badge: "New Arrival",
 
-    createdAt: "2026-12-23T14:00:00",
+    createdAt: "2026-12-23T14:00:00+05:00",
   },
 
   {
@@ -109,7 +109,7 @@ export const artworks = [
     isSold: false,
     badge: "New Arrival",
 
-    createdAt: "2026-12-05T11:00:00",
+    createdAt: "2026-12-05T11:00:00+05:00",
   },
 
   {
@@ -130,7 +130,7 @@ export const artworks = [
     isSold: true,
     badge: null,
 
-    createdAt: "2026-12-18T16:00:00",
+    createdAt: "2026-12-18T16:00:00+05:00",
   },
 
   {
@@ -151,6 +151,6 @@ export const artworks = [
     isSold: false,
     badge: "New Arrival",
 
-    createdAt: "2026-12-22T13:00:00",
+    createdAt: "2026-12-22T13:00:00+05:00",
   },
 ];

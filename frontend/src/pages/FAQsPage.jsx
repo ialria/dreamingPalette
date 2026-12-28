@@ -27,7 +27,7 @@ function FAQItem({ question, answer }) {
         </span>
       </button>
 
-      <div
+      <div aria-hidden={!isOpen}
         className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
           isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
@@ -65,11 +65,11 @@ const faqs = [
     answer:
       "Delivery usually takes approximately 1–2 weeks, depending on your location and order processing time.",
   },
-  {
-    question: "How can I place an order?",
-    answer:
-      "Browse our collection, select your preferred artwork, add it to your cart, and follow the checkout process to place your order.",
-  },
+  // {
+  //   question: "How can I place an order?",
+  //   answer:
+  //     "Browse our collection, select your preferred artwork, add it to your cart, and follow the checkout process to place your order.",
+  // },
   {
     question: "How should I care for my painting?",
     answer:
