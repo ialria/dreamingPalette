@@ -71,7 +71,7 @@ function Header({ isMenuOpen, setIsMenuOpen, menuButtonRef }) {
           <button
             ref={menuButtonRef}
             onClick={() => setIsMenuOpen((prev) => !prev)}
-            className="md:hidden mobile-menu-button"
+            className="mobile-menu-button"
             aria-label={
               isMenuOpen ? "Close navigation menu" : "Open navigation menu"
             }

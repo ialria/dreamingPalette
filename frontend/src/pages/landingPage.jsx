@@ -19,7 +19,8 @@ function LandingPage() {
       <HeroSection />
 
       <section
-        data-header-theme="light"  data-header-fade="#FFF6EA"
+        data-header-theme="light"
+        data-header-fade="#FFF6EA"
         className="featured-section bg-button-text py-20 md:py-28"
       >
         {/* Section introduction */}
@@ -73,7 +74,8 @@ function LandingPage() {
       </section>
 
       <section
-        data-header-theme="dark"   data-header-fade="#1C0C10"
+        data-header-theme="dark"
+        data-header-fade="#1C0C10"
         className="categories bg-brand px-6 py-20 md:px-10 md:py-28"
       >
         <div className="mx-auto max-w-7xl">
@@ -140,7 +142,8 @@ function LandingPage() {
       </section>
 
       <section
-        data-header-theme="light" data-header-fade="#FFF6EA"
+        data-header-theme="light"
+        data-header-fade="#FFF6EA"
         className="featured-section bg-button-text py-20 md:py-28"
       >
         {/* Section introduction */}
@@ -181,7 +184,8 @@ function LandingPage() {
 
       {/* about the artist */}
       <section
-        data-header-theme="secondary-light"   data-header-fade="#E9D8CE"
+        data-header-theme="secondary-light"
+        data-header-fade="#E9D8CE"
         className="bg-accent-highlight overflow-hidden"
       >
         <div
@@ -287,7 +291,8 @@ function LandingPage() {
       </section>
 
       <section
-        data-header-theme="secondary-light"  data-header-fade="#E9D8CE"
+        data-header-theme="secondary-light"
+        data-header-fade="#E9D8CE"
         className="bg-accent-highlight px-4 py-12 sm:px-8 sm:py-16 lg:px-16 lg:py-20"
       >
         <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-primary/30 bg-background px-6 py-14 text-center shadow-xl sm:px-12 sm:py-16 lg:px-20 lg:py-20">
