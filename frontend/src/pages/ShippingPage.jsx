@@ -1,6 +1,3 @@
-
-import { Link } from "react-router-dom";
-
 function ShippingDeliveryPage() {
   return (
     <main
