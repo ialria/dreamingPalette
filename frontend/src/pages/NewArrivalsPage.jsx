@@ -1,24 +1,24 @@
 import { artworks } from "../data/artworks";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useCart } from "../customHooks/useCart";
 import GalleryCard from "../components/ArtCard/GalleryCard";
 
+const CURRENT_TIME = Date.now();
+
 function NewArrivalsPage() {
   const { addToCart } = useCart();
-  const [currentTime, setCurrentTime] = useState(null);
 
   const isNewArtwork = (createdAt) => {
-  if (!currentTime) return false;
+  if (!createdAt) return false;
 
-  const age = currentTime - new Date(createdAt).getTime();
+   const artworkDate = new Date(createdAt).getTime();
+
+  const age = CURRENT_TIME - artworkDate;
   const thirtyDays = 30 * 24 * 60 * 60 * 1000;
 
   return age >= 0 && age <= thirtyDays;
 };
 
-useEffect(() => {
-  setCurrentTime(Date.now());
-}, []);
 
   const newArrivals = [...artworks].sort(
     (a, b) =>
