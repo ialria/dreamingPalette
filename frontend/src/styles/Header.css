@@ -6,7 +6,7 @@
 }
 
 .mobile-menu-button{
-      display: inline-flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
 
@@ -162,5 +162,11 @@
   .nav-link,
   .nav-link::after {
     transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-button {
+    display: none;
   }
 }

@@ -5,5 +5,8 @@ X,ChevronLeft, ChevronRight,
 CircleLetterC,
 ArrowRight, MessageCircle,
 ArrowUpRight,
-Mail
+Mail,
+Plus,
+Minus,
+Trash2
 } from "lucide-react";

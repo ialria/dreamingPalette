@@ -1,5 +1,5 @@
 import { useEffect, useRef ,useState} from "react";
-import ArtCard from "./ArtCard";
+import ArtCard from "./ArtCard/ArtCard";
 import SliderControls from "./SliderControls";
 import {useCart} from "../customHooks/useCart"
 import {artworks} from "../data/artworks"

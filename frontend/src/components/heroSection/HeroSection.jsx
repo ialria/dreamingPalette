@@ -1,4 +1,3 @@
-
 import LinkButton from "../LinkButton";
 import heroImage from "../../assets/heroImage.jpeg";
 
@@ -19,10 +18,7 @@ function HeroSection() {
       />
 
       {/* Burgundy overlay */}
-      <div
-        className="hero-overlay"
-        aria-hidden="true"
-      />
+      <div className="hero-overlay" aria-hidden="true" />
 
       {/* Hero content */}
       <div className="hero-content">
@@ -35,9 +31,8 @@ function HeroSection() {
         </h1>
 
         <p className="hero-text">
-          A collection of paintings for the dreamers,
-          the observers, and those who find beauty
-          in the little things.
+          A collection of paintings for the dreamers, the observers, and those
+          who find beauty in the little things.
         </p>
 
         <LinkButton to="/all-paintings" variant="hero">
