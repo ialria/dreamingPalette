@@ -1,5 +1,4 @@
 import { artworks } from "../data/artworks";
-import { useEffect } from "react";
 import { useCart } from "../customHooks/useCart";
 import GalleryCard from "../components/ArtCard/GalleryCard";
 
